@@ -8,6 +8,23 @@ enum Team:ubyte {
   BLUE = 3
 }
 
+enum MatchStatus:ubyte {
+  WAITING = 0,
+  PLAYING = 1,
+  PAUSED = 2,
+  FINISHED = 3
+}
+
+enum PossessionAction:ubyte {
+  CLAIM = 0,
+  RELEASE = 1
+}
+
+struct Vec2 {
+  x:float;
+  y:float;
+}
+
 table ConnectRequest {
   nickname:string;
   client_version:string;
@@ -44,6 +61,50 @@ table TeamChangeRequest {
   team:Team;
 }
 
+table PlayerPositionUpdate {
+  sequence:uint;
+  position:Vec2;
+}
+
+table PlayerState {
+  player_id:string;
+  nickname:string;
+  team:Team;
+  position:Vec2;
+  last_sequence:uint;
+}
+
+table BallPositionUpdate {
+  sequence:uint;
+  position:Vec2;
+}
+
+table PossessionRequest {
+  action:PossessionAction;
+}
+
+table BallState {
+  position:Vec2;
+  owner_player_id:string;
+  last_sequence:uint;
+}
+
+table StartMatchRequest {}
+
+table MatchState {
+  status:MatchStatus;
+  elapsed_time_ms:ulong;
+  red_score:uint;
+  blue_score:uint;
+}
+
+table MatchSnapshot {
+  server_tick:ulong;
+  match:MatchState;
+  players:[PlayerState];
+  ball:BallState;
+}
+
 table Heartbeat {
   client_tick:ulong;
 }
@@ -62,6 +123,14 @@ union Message {
   RoomCreated,
   RoomJoined,
   TeamChangeRequest,
+  PlayerPositionUpdate,
+  PlayerState,
+  BallPositionUpdate,
+  PossessionRequest,
+  BallState,
+  StartMatchRequest,
+  MatchState,
+  MatchSnapshot,
   Heartbeat,
   ErrorResponse
 }
