@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "7ssvjBF5u6Y=",
+  "success": true,
+  "projectFilePath": "D:\\Bfutbol\\Bfutbol.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Adnan\\.nuget\\packages\\google.flatbuffers\\25.2.10\\google.flatbuffers.25.2.10.nupkg.sha512"
+  ],
+  "logs": []
+}

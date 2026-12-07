@@ -1,0 +1,77 @@
+
+namespace Football.Protocol;
+
+enum Team:ubyte {
+  NONE = 0,
+  GREY = 1,
+  RED = 2,
+  BLUE = 3
+}
+
+table ConnectRequest {
+  nickname:string;
+  client_version:string;
+}
+
+table ConnectAccepted {
+  player_id:string;
+  session_token:[ubyte];
+  heartbeat_interval_ms:uint;
+}
+
+table CreateRoomRequest {
+  room_name:string;
+}
+
+table JoinRoomRequest {
+  room_code:string;
+}
+
+table LeaveRoomRequest {}
+
+table RoomCreated {
+  room_id:string;
+  room_code:string;
+  host_player_id:string;
+}
+
+table RoomJoined {
+  room_id:string;
+  host_player_id:string;
+}
+
+table TeamChangeRequest {
+  team:Team;
+}
+
+table Heartbeat {
+  client_tick:ulong;
+}
+
+table ErrorResponse {
+  code:uint;
+  message:string;
+}
+
+union Message {
+  ConnectRequest,
+  ConnectAccepted,
+  CreateRoomRequest,
+  JoinRoomRequest,
+  LeaveRoomRequest,
+  RoomCreated,
+  RoomJoined,
+  TeamChangeRequest,
+  Heartbeat,
+  ErrorResponse
+}
+
+table Packet {
+  protocol_version:ushort = 1;
+  session_token:[ubyte];
+  request_id:ulong;
+  message:Message;
+}
+
+root_type Packet;
+file_identifier "FBAL";
