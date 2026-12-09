@@ -1,4 +1,3 @@
-
 using System;
 using System.Net;
 using System.Net.Sockets;
@@ -189,7 +188,7 @@ namespace FootballServer.Network
             Console.WriteLine($"X:      {x}");
             Console.WriteLine($"Y:      {y}");
         }
-
+                                                               
         private void HandleTeamStatus(string[] parts)
         {
             if (parts.Length < 3)
