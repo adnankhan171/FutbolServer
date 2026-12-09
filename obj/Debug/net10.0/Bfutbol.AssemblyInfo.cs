@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Bfutbol")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71abc2e8129af627108927b9f35c280e53bdf5fb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Bfutbol")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Bfutbol")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
